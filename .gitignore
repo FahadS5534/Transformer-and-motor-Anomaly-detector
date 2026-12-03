@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+
+# SQLite & runtime state
+*.db
+*.db-wal
+*.db-shm
+runtime_config.json
+
+# Node / Frontend
+node_modules/
+dist/
+.vite/
+
+# OS / IDE
+.DS_Store
+Thumbs.db

@@ -1,0 +1,179 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --gg-bg: #0a080c;
+    --gg-sidebar: #0d0a10;
+    --gg-surface: #120f16;
+    --gg-surface-elevated: #17131d;
+    --gg-surface-subtle: #15111a;
+    --gg-border: rgba(255, 255, 255, 0.08);
+    --gg-border-strong: rgba(255, 255, 255, 0.14);
+    --gg-lavender: #c8a6dc;
+    --gg-lavender-strong: #c09cd4;
+    --gg-lavender-muted: rgba(200, 166, 220, 0.16);
+    --gg-coral: #e5808a;
+    --gg-mint: #6fcf97;
+    --gg-amber: #d9a75a;
+    --gg-text: #f3f0f7;
+    --gg-muted: #8e8999;
+  }
+
+  html,
+  body {
+    background-color: #09070b;
+    color: #f3f0f7;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+}
+
+/* Core GridGuard AI surfaces matching design mockups */
+.gg-card {
+  background: #120f16;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.gg-card:hover {
+  border-color: rgba(200, 166, 220, 0.18);
+}
+
+.gg-card-glow-plum {
+  background:
+    radial-gradient(120% 85% at 50% -15%, rgba(186, 140, 212, 0.24) 0%, rgba(18, 15, 22, 0) 65%),
+    #120f16;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 16px;
+}
+
+.gg-card-glow-green {
+  background:
+    radial-gradient(120% 85% at 65% -15%, rgba(111, 207, 151, 0.18) 0%, rgba(18, 15, 22, 0) 65%),
+    #120f16;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 16px;
+}
+
+.gg-card-glow-bottom {
+  background:
+    radial-gradient(75% 140% at 92% 50%, rgba(186, 140, 212, 0.2) 0%, rgba(18, 15, 22, 0) 70%),
+    #120f16;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 16px;
+}
+
+.gg-card-inner {
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 12px;
+}
+
+/* Legacy alias kept for any remaining views */
+.gridguard-card {
+  background: #120f16;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  transition: border-color 0.2s ease;
+}
+
+.gridguard-card:hover {
+  border-color: rgba(200, 166, 220, 0.2);
+}
+
+/* Sidebar active item pill */
+.gg-nav-active {
+  background: linear-gradient(
+    90deg,
+    rgba(200, 166, 220, 0.22) 0%,
+    rgba(160, 120, 185, 0.1) 55%,
+    rgba(255, 255, 255, 0.02) 100%
+  );
+  border: 1px solid rgba(200, 166, 220, 0.2);
+  color: #ffffff;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+}
+
+/* Pills & Buttons */
+.gg-pill-active {
+  background: linear-gradient(135deg, #c8a6dc 0%, #a986bf 100%);
+  color: #141019;
+  font-weight: 500;
+}
+
+.gg-pill-active-soft {
+  background: linear-gradient(135deg, rgba(200, 166, 220, 0.38) 0%, rgba(145, 110, 168, 0.28) 100%);
+  border: 1px solid rgba(200, 166, 220, 0.35);
+  color: #f5effa;
+}
+
+.gg-pill-outline {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #e4dfeb;
+  transition: all 0.18s ease;
+}
+
+.gg-pill-outline:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(200, 166, 220, 0.35);
+  color: #ffffff;
+}
+
+.gg-btn-primary {
+  background: linear-gradient(135deg, #d1b2e3 0%, #b18cc7 100%);
+  color: #130f18;
+  font-weight: 500;
+  transition: filter 0.18s ease, transform 0.15s ease;
+}
+
+.gg-btn-primary:hover {
+  filter: brightness(1.06);
+}
+
+.gg-btn-primary:active {
+  transform: scale(0.99);
+}
+
+/* Status badges */
+.gg-badge-critical {
+  background: rgba(229, 128, 138, 0.14);
+  border: 1px solid rgba(229, 128, 138, 0.32);
+  color: #f0959e;
+}
+
+.gg-badge-normal {
+  background: rgba(111, 207, 151, 0.12);
+  border: 1px solid rgba(111, 207, 151, 0.28);
+  color: #7ee0a6;
+}
+
+.gg-badge-warning {
+  background: rgba(217, 167, 90, 0.14);
+  border: 1px solid rgba(217, 167, 90, 0.3);
+  color: #e6ba73;
+}
+
+.gg-badge-neutral {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #b7b2c2;
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0a080c;
+}
+::-webkit-scrollbar-thumb {
+  background: #241e2c;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #382f44;
+}

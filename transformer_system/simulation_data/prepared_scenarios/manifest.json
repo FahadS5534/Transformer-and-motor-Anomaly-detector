@@ -1,0 +1,776 @@
+[
+  {
+    "case_id": "CASE_01",
+    "filename": "case_01_normal.csv",
+    "name": "Normal transformer operation",
+    "category": "Group A: Normal & Temperature",
+    "source_type": "prepared",
+    "data_origin": "historical",
+    "data_label": "HISTORICAL_REPLAY",
+    "description": "Unmodified 48-hour contiguous historical segment (2019-10-24 15:45 to 2019-10-26 15:30).",
+    "parameters_modified": [
+      "none"
+    ],
+    "modification_method": "Unmodified 48-hour contiguous historical segment (2019-10-24 15:45 to 2019-10-26 15:30).",
+    "expected_purpose": "Baseline normal operation verification across Layer 1, Layer 2, and Layer 3.",
+    "observation_count": 192,
+    "valid_windows": 97,
+    "start_timestamp": "2019-10-24T15:45:00",
+    "end_timestamp": "2019-10-26T15:30:00",
+    "stats": {
+      "ambient": {
+        "min": 22.0,
+        "mean": 24.945,
+        "max": 33.0
+      },
+      "current": {
+        "min": 28.5,
+        "mean": 73.613,
+        "max": 132.5
+      },
+      "voltage": {
+        "min": 236.9,
+        "mean": 244.058,
+        "max": 250.5
+      }
+    },
+    "csv_path": "D:\\power-sentinal-ai\\transformer_system\\simulation_data\\prepared_scenarios\\case_01_normal.csv",
+    "validated": true
+  },
+  {
+    "case_id": "CASE_02",
+    "filename": "case_02_slight_temperature_rise.csv",
+    "name": "Slight gradual temperature rise",
+    "category": "Group A: Normal & Temperature",
+    "source_type": "prepared",
+    "data_origin": "modified_historical",
+    "data_label": "SIMULATED",
+    "description": "Smooth cosine ramp up to +5.5 \u00b0C on ambient temperature over steps 68..184.",
+    "parameters_modified": [
+      "ambient"
+    ],
+    "modification_method": "Smooth cosine ramp up to +5.5 \u00b0C on ambient temperature over steps 68..184.",
+    "expected_purpose": "Demonstrate mild thermal drift that may remain below critical thresholds.",
+    "observation_count": 192,
+    "valid_windows": 97,
+    "start_timestamp": "2019-10-24T15:45:00",
+    "end_timestamp": "2019-10-26T15:30:00",
+    "stats": {
+      "ambient": {
+        "min": 22.0,
+        "mean": 27.18,
+        "max": 33.01
+      },
+      "current": {
+        "min": 28.5,
+        "mean": 73.613,
+        "max": 132.5
+      },
+      "voltage": {
+        "min": 236.9,
+        "mean": 244.058,
+        "max": 250.5
+      }
+    },
+    "csv_path": "D:\\power-sentinal-ai\\transformer_system\\simulation_data\\prepared_scenarios\\case_02_slight_temperature_rise.csv",
+    "validated": true
+  },
+  {
+    "case_id": "CASE_03",
+    "filename": "case_03_sustained_high_temperature.csv",
+    "name": "Sustained high temperature",
+    "category": "Group A: Normal & Temperature",
+    "source_type": "prepared",
+    "data_origin": "modified_historical",
+    "data_label": "SIMULATED",
+    "description": "Sustained +11.5 \u00b0C ambient elevation plateau (steps 76..152) with recovery.",
+    "parameters_modified": [
+      "ambient"
+    ],
+    "modification_method": "Sustained +11.5 \u00b0C ambient elevation plateau (steps 76..152) with recovery.",
+    "expected_purpose": "Demonstrate ambient warning/critical rule persistence, recovery, and AI response.",
+    "observation_count": 192,
+    "valid_windows": 97,
+    "start_timestamp": "2019-10-24T15:45:00",
+    "end_timestamp": "2019-10-26T15:30:00",
+    "stats": {
+      "ambient": {
+        "min": 22.0,
+        "mean": 30.995,
+        "max": 38.5
+      },
+      "current": {
+        "min": 28.5,
+        "mean": 73.613,
+        "max": 132.5
+      },
+      "voltage": {
+        "min": 236.9,
+        "mean": 244.058,
+        "max": 250.5
+      }
+    },
+    "csv_path": "D:\\power-sentinal-ai\\transformer_system\\simulation_data\\prepared_scenarios\\case_03_sustained_high_temperature.csv",
+    "validated": true
+  },
+  {
+    "case_id": "CASE_04",
+    "filename": "case_04_rapid_temperature_rise.csv",
+    "name": "Rapid temperature rise",
+    "category": "Group A: Normal & Temperature",
+    "source_type": "prepared",
+    "data_origin": "modified_historical",
+    "data_label": "SIMULATED",
+    "description": "Rapid 2-hour ramp to +16.0 \u00b0C ambient excursion (steps 84..126) followed by cooling.",
+    "parameters_modified": [
+      "ambient"
+    ],
+    "modification_method": "Rapid 2-hour ramp to +16.0 \u00b0C ambient excursion (steps 84..126) followed by cooling.",
+    "expected_purpose": "Demonstrate rapid thermal transient detection and recovery.",
+    "observation_count": 192,
+    "valid_windows": 97,
+    "start_timestamp": "2019-10-24T15:45:00",
+    "end_timestamp": "2019-10-26T15:30:00",
+    "stats": {
+      "ambient": {
+        "min": 22.0,
+        "mean": 29.779,
+        "max": 41.0
+      },
+      "current": {
+        "min": 28.5,
+        "mean": 73.613,
+        "max": 132.5
+      },
+      "voltage": {
+        "min": 236.9,
+        "mean": 244.058,
+        "max": 250.5
+      }
+    },
+    "csv_path": "D:\\power-sentinal-ai\\transformer_system\\simulation_data\\prepared_scenarios\\case_04_rapid_temperature_rise.csv",
+    "validated": true
+  },
+  {
+    "case_id": "CASE_05",
+    "filename": "case_05_sustained_overheating.csv",
+    "name": "Sustained overheating",
+    "category": "Group A: Normal & Temperature",
+    "source_type": "prepared",
+    "data_origin": "modified_historical",
+    "data_label": "SIMULATED",
+    "description": "Prolonged +17.5 \u00b0C severe ambient overheating across steps 50..190.",
+    "parameters_modified": [
+      "ambient"
+    ],
+    "modification_method": "Prolonged +17.5 \u00b0C severe ambient overheating across steps 50..190.",
+    "expected_purpose": "Demonstrate sustained critical thermal alerts and temperature-dominant AI error.",
+    "observation_count": 192,
+    "valid_windows": 97,
+    "start_timestamp": "2019-10-24T15:45:00",
+    "end_timestamp": "2019-10-26T15:30:00",
+    "stats": {
+      "ambient": {
+        "min": 22.0,
+        "mean": 35.883,
+        "max": 46.072
+      },
+      "current": {
+        "min": 28.5,
+        "mean": 73.613,
+        "max": 132.5
+      },
+      "voltage": {
+        "min": 236.9,
+        "mean": 244.058,
+        "max": 250.5
+      }
+    },
+    "csv_path": "D:\\power-sentinal-ai\\transformer_system\\simulation_data\\prepared_scenarios\\case_05_sustained_overheating.csv",
+    "validated": true
+  },
+  {
+    "case_id": "CASE_06",
+    "filename": "case_06_slight_current_increase.csv",
+    "name": "Slight current increase",
+    "category": "Group B: Current & Voltage",
+    "source_type": "prepared",
+    "data_origin": "modified_historical",
+    "data_label": "SIMULATED",
+    "description": "Smooth +30 A load bump over steps 64..178.",
+    "parameters_modified": [
+      "current"
+    ],
+    "modification_method": "Smooth +30 A load bump over steps 64..178.",
+    "expected_purpose": "Demonstrate mild load variation without forced false alarms.",
+    "observation_count": 192,
+    "valid_windows": 97,
+    "start_timestamp": "2019-10-24T15:45:00",
+    "end_timestamp": "2019-10-26T15:30:00",
+    "stats": {
+      "ambient": {
+        "min": 22.0,
+        "mean": 24.945,
+        "max": 33.0
+      },
+      "current": {
+        "min": 28.5,
+        "mean": 86.582,
+        "max": 162.5
+      },
+      "voltage": {
+        "min": 236.9,
+        "mean": 244.058,
+        "max": 250.5
+      }
+    },
+    "csv_path": "D:\\power-sentinal-ai\\transformer_system\\simulation_data\\prepared_scenarios\\case_06_slight_current_increase.csv",
+    "validated": true
+  },
+  {
+    "case_id": "CASE_07",
+    "filename": "case_07_sustained_high_current.csv",
+    "name": "Sustained high current",
+    "category": "Group B: Current & Voltage",
+    "source_type": "prepared",
+    "data_origin": "modified_historical",
+    "data_label": "SIMULATED",
+    "description": "Sustained +78 A current plateau over steps 56..180.",
+    "parameters_modified": [
+      "current"
+    ],
+    "modification_method": "Sustained +78 A current plateau over steps 56..180.",
+    "expected_purpose": "Demonstrate current overload/critical persistence, hold, and recovery.",
+    "observation_count": 192,
+    "valid_windows": 97,
+    "start_timestamp": "2019-10-24T15:45:00",
+    "end_timestamp": "2019-10-26T15:30:00",
+    "stats": {
+      "ambient": {
+        "min": 22.0,
+        "mean": 24.945,
+        "max": 33.0
+      },
+      "current": {
+        "min": 28.98,
+        "mean": 113.832,
+        "max": 210.5
+      },
+      "voltage": {
+        "min": 236.9,
+        "mean": 244.058,
+        "max": 250.5
+      }
+    },
+    "csv_path": "D:\\power-sentinal-ai\\transformer_system\\simulation_data\\prepared_scenarios\\case_07_sustained_high_current.csv",
+    "validated": true
+  },
+  {
+    "case_id": "CASE_08",
+    "filename": "case_08_repeated_current_spikes.csv",
+    "name": "Repeated current spikes",
+    "category": "Group B: Current & Voltage",
+    "source_type": "prepared",
+    "data_origin": "modified_historical",
+    "data_label": "SIMULATED",
+    "description": "Four multi-step current surges (+105 A peak) centered at steps 62, 92, 122, 152.",
+    "parameters_modified": [
+      "current"
+    ],
+    "modification_method": "Four multi-step current surges (+105 A peak) centered at steps 62, 92, 122, 152.",
+    "expected_purpose": "Demonstrate Layer 1/Layer 3 hysteresis, merge gap, and spike tracking.",
+    "observation_count": 192,
+    "valid_windows": 97,
+    "start_timestamp": "2019-10-24T15:45:00",
+    "end_timestamp": "2019-10-26T15:30:00",
+    "stats": {
+      "ambient": {
+        "min": 22.0,
+        "mean": 24.945,
+        "max": 33.0
+      },
+      "current": {
+        "min": 32.5,
+        "mean": 98.77,
+        "max": 211.3
+      },
+      "voltage": {
+        "min": 236.9,
+        "mean": 244.058,
+        "max": 250.5
+      }
+    },
+    "csv_path": "D:\\power-sentinal-ai\\transformer_system\\simulation_data\\prepared_scenarios\\case_08_repeated_current_spikes.csv",
+    "validated": true
+  },
+  {
+    "case_id": "CASE_09",
+    "filename": "case_09_low_voltage.csv",
+    "name": "Low voltage",
+    "category": "Group B: Current & Voltage",
+    "source_type": "prepared",
+    "data_origin": "modified_historical",
+    "data_label": "SIMULATED",
+    "description": "Sustained -32 V undervoltage sag across steps 60..178.",
+    "parameters_modified": [
+      "voltage"
+    ],
+    "modification_method": "Sustained -32 V undervoltage sag across steps 60..178.",
+    "expected_purpose": "Demonstrate low-voltage rule detection and voltage-signal AI reconstruction error.",
+    "observation_count": 192,
+    "valid_windows": 97,
+    "start_timestamp": "2019-10-24T15:45:00",
+    "end_timestamp": "2019-10-26T15:30:00",
+    "stats": {
+      "ambient": {
+        "min": 22.0,
+        "mean": 24.945,
+        "max": 33.0
+      },
+      "current": {
+        "min": 28.5,
+        "mean": 73.613,
+        "max": 132.5
+      },
+      "voltage": {
+        "min": 204.9,
+        "mean": 228.392,
+        "max": 249.7
+      }
+    },
+    "csv_path": "D:\\power-sentinal-ai\\transformer_system\\simulation_data\\prepared_scenarios\\case_09_low_voltage.csv",
+    "validated": true
+  },
+  {
+    "case_id": "CASE_10",
+    "filename": "case_10_high_voltage.csv",
+    "name": "High voltage",
+    "category": "Group B: Current & Voltage",
+    "source_type": "prepared",
+    "data_origin": "modified_historical",
+    "data_label": "SIMULATED",
+    "description": "Sustained +17.5 V overvoltage swell across steps 60..178.",
+    "parameters_modified": [
+      "voltage"
+    ],
+    "modification_method": "Sustained +17.5 V overvoltage swell across steps 60..178.",
+    "expected_purpose": "Demonstrate high-voltage rule detection and AI sequence sensitivity.",
+    "observation_count": 192,
+    "valid_windows": 97,
+    "start_timestamp": "2019-10-24T15:45:00",
+    "end_timestamp": "2019-10-26T15:30:00",
+    "stats": {
+      "ambient": {
+        "min": 22.0,
+        "mean": 24.945,
+        "max": 33.0
+      },
+      "current": {
+        "min": 28.5,
+        "mean": 73.613,
+        "max": 132.5
+      },
+      "voltage": {
+        "min": 238.2,
+        "mean": 252.626,
+        "max": 267.9
+      }
+    },
+    "csv_path": "D:\\power-sentinal-ai\\transformer_system\\simulation_data\\prepared_scenarios\\case_10_high_voltage.csv",
+    "validated": true
+  },
+  {
+    "case_id": "CASE_11",
+    "filename": "case_11_high_temp_high_current.csv",
+    "name": "High temperature + high current",
+    "category": "Group C: Combined Abnormalities",
+    "source_type": "prepared",
+    "data_origin": "modified_historical",
+    "data_label": "SIMULATED",
+    "description": "Simultaneous +12.5 \u00b0C ambient rise and +75 A current elevation (steps 56..182).",
+    "parameters_modified": [
+      "ambient",
+      "current"
+    ],
+    "modification_method": "Simultaneous +12.5 \u00b0C ambient rise and +75 A current elevation (steps 56..182).",
+    "expected_purpose": "Demonstrate multi-rule activation and combined Layer 3 alert escalation.",
+    "observation_count": 192,
+    "valid_windows": 97,
+    "start_timestamp": "2019-10-24T15:45:00",
+    "end_timestamp": "2019-10-26T15:30:00",
+    "stats": {
+      "ambient": {
+        "min": 22.0,
+        "mean": 31.521,
+        "max": 39.5
+      },
+      "current": {
+        "min": 28.962,
+        "mean": 113.067,
+        "max": 207.5
+      },
+      "voltage": {
+        "min": 236.9,
+        "mean": 244.058,
+        "max": 250.5
+      }
+    },
+    "csv_path": "D:\\power-sentinal-ai\\transformer_system\\simulation_data\\prepared_scenarios\\case_11_high_temp_high_current.csv",
+    "validated": true
+  },
+  {
+    "case_id": "CASE_12",
+    "filename": "case_12_high_temp_low_voltage.csv",
+    "name": "High temperature + low voltage",
+    "category": "Group C: Combined Abnormalities",
+    "source_type": "prepared",
+    "data_origin": "modified_historical",
+    "data_label": "SIMULATED",
+    "description": "Simultaneous +12.5 \u00b0C ambient rise and -32 V sag (steps 56..182).",
+    "parameters_modified": [
+      "ambient",
+      "voltage"
+    ],
+    "modification_method": "Simultaneous +12.5 \u00b0C ambient rise and -32 V sag (steps 56..182).",
+    "expected_purpose": "Demonstrate thermal + undervoltage combined monitoring.",
+    "observation_count": 192,
+    "valid_windows": 97,
+    "start_timestamp": "2019-10-24T15:45:00",
+    "end_timestamp": "2019-10-26T15:30:00",
+    "stats": {
+      "ambient": {
+        "min": 22.0,
+        "mean": 31.521,
+        "max": 39.5
+      },
+      "current": {
+        "min": 28.5,
+        "mean": 73.613,
+        "max": 132.5
+      },
+      "voltage": {
+        "min": 204.9,
+        "mean": 227.225,
+        "max": 249.503
+      }
+    },
+    "csv_path": "D:\\power-sentinal-ai\\transformer_system\\simulation_data\\prepared_scenarios\\case_12_high_temp_low_voltage.csv",
+    "validated": true
+  },
+  {
+    "case_id": "CASE_13",
+    "filename": "case_13_high_temp_high_voltage.csv",
+    "name": "High temperature + high voltage",
+    "category": "Group C: Combined Abnormalities",
+    "source_type": "prepared",
+    "data_origin": "modified_historical",
+    "data_label": "SIMULATED",
+    "description": "Simultaneous +12.5 \u00b0C ambient rise and +17.5 V swell (steps 56..182).",
+    "parameters_modified": [
+      "ambient",
+      "voltage"
+    ],
+    "modification_method": "Simultaneous +12.5 \u00b0C ambient rise and +17.5 V swell (steps 56..182).",
+    "expected_purpose": "Demonstrate thermal + overvoltage combined monitoring.",
+    "observation_count": 192,
+    "valid_windows": 97,
+    "start_timestamp": "2019-10-24T15:45:00",
+    "end_timestamp": "2019-10-26T15:30:00",
+    "stats": {
+      "ambient": {
+        "min": 22.0,
+        "mean": 31.521,
+        "max": 39.5
+      },
+      "current": {
+        "min": 28.5,
+        "mean": 73.613,
+        "max": 132.5
+      },
+      "voltage": {
+        "min": 238.2,
+        "mean": 253.264,
+        "max": 268.0
+      }
+    },
+    "csv_path": "D:\\power-sentinal-ai\\transformer_system\\simulation_data\\prepared_scenarios\\case_13_high_temp_high_voltage.csv",
+    "validated": true
+  },
+  {
+    "case_id": "CASE_14",
+    "filename": "case_14_high_current_low_voltage.csv",
+    "name": "High current + low voltage",
+    "category": "Group C: Combined Abnormalities",
+    "source_type": "prepared",
+    "data_origin": "modified_historical",
+    "data_label": "SIMULATED",
+    "description": "Simultaneous +82 A current overload and -34 V voltage sag (steps 56..182).",
+    "parameters_modified": [
+      "current",
+      "voltage"
+    ],
+    "modification_method": "Simultaneous +82 A current overload and -34 V voltage sag (steps 56..182).",
+    "expected_purpose": "Demonstrate electrical stress combination across Layer 1 and Layer 2.",
+    "observation_count": 192,
+    "valid_windows": 97,
+    "start_timestamp": "2019-10-24T15:45:00",
+    "end_timestamp": "2019-10-26T15:30:00",
+    "stats": {
+      "ambient": {
+        "min": 22.0,
+        "mean": 24.945,
+        "max": 33.0
+      },
+      "current": {
+        "min": 29.005,
+        "mean": 116.749,
+        "max": 214.5
+      },
+      "voltage": {
+        "min": 202.9,
+        "mean": 226.173,
+        "max": 249.491
+      }
+    },
+    "csv_path": "D:\\power-sentinal-ai\\transformer_system\\simulation_data\\prepared_scenarios\\case_14_high_current_low_voltage.csv",
+    "validated": true
+  },
+  {
+    "case_id": "CASE_15",
+    "filename": "case_15_high_current_voltage_fluctuations.csv",
+    "name": "High current + voltage fluctuations",
+    "category": "Group C: Combined Abnormalities",
+    "source_type": "prepared",
+    "data_origin": "modified_historical",
+    "data_label": "SIMULATED",
+    "description": "Sustained +72 A load increase combined with \u00b126 V oscillatory voltage swings.",
+    "parameters_modified": [
+      "current",
+      "voltage"
+    ],
+    "modification_method": "Sustained +72 A load increase combined with \u00b126 V oscillatory voltage swings.",
+    "expected_purpose": "Demonstrate unstable voltage + overload behavior under hysteresis.",
+    "observation_count": 192,
+    "valid_windows": 97,
+    "start_timestamp": "2019-10-24T15:45:00",
+    "end_timestamp": "2019-10-26T15:30:00",
+    "stats": {
+      "ambient": {
+        "min": 22.0,
+        "mean": 24.945,
+        "max": 33.0
+      },
+      "current": {
+        "min": 32.5,
+        "mean": 114.488,
+        "max": 204.5
+      },
+      "voltage": {
+        "min": 211.74,
+        "mean": 244.036,
+        "max": 276.062
+      }
+    },
+    "csv_path": "D:\\power-sentinal-ai\\transformer_system\\simulation_data\\prepared_scenarios\\case_15_high_current_voltage_fluctuations.csv",
+    "validated": true
+  },
+  {
+    "case_id": "CASE_16",
+    "filename": "case_16_temp_rise_current_surge.csv",
+    "name": "Temperature rise + current surge",
+    "category": "Group D: Complex Scenarios",
+    "source_type": "prepared",
+    "data_origin": "modified_historical",
+    "data_label": "SIMULATED",
+    "description": "Gradual +13 \u00b0C thermal rise overlaid with sharp +108 A current surge.",
+    "parameters_modified": [
+      "ambient",
+      "current"
+    ],
+    "modification_method": "Gradual +13 \u00b0C thermal rise overlaid with sharp +108 A current surge.",
+    "expected_purpose": "Demonstrate staged anomaly onset transitioning from single to combined alerts.",
+    "observation_count": 192,
+    "valid_windows": 97,
+    "start_timestamp": "2019-10-24T15:45:00",
+    "end_timestamp": "2019-10-26T15:30:00",
+    "stats": {
+      "ambient": {
+        "min": 22.0,
+        "mean": 31.175,
+        "max": 38.0
+      },
+      "current": {
+        "min": 28.5,
+        "mean": 103.988,
+        "max": 240.5
+      },
+      "voltage": {
+        "min": 236.9,
+        "mean": 244.058,
+        "max": 250.5
+      }
+    },
+    "csv_path": "D:\\power-sentinal-ai\\transformer_system\\simulation_data\\prepared_scenarios\\case_16_temp_rise_current_surge.csv",
+    "validated": true
+  },
+  {
+    "case_id": "CASE_17",
+    "filename": "case_17_temp_rise_current_low_voltage.csv",
+    "name": "Temperature rise + current increase + low voltage",
+    "category": "Group D: Complex Scenarios",
+    "source_type": "prepared",
+    "data_origin": "modified_historical",
+    "data_label": "SIMULATED",
+    "description": "Coincident +11.5 \u00b0C thermal rise, +70 A load increase, and -31 V sag.",
+    "parameters_modified": [
+      "ambient",
+      "current",
+      "voltage"
+    ],
+    "modification_method": "Coincident +11.5 \u00b0C thermal rise, +70 A load increase, and -31 V sag.",
+    "expected_purpose": "Demonstrate three-feature stress pattern across all detection layers.",
+    "observation_count": 192,
+    "valid_windows": 97,
+    "start_timestamp": "2019-10-24T15:45:00",
+    "end_timestamp": "2019-10-26T15:30:00",
+    "stats": {
+      "ambient": {
+        "min": 22.0,
+        "mean": 31.055,
+        "max": 38.5
+      },
+      "current": {
+        "min": 28.799,
+        "mean": 110.801,
+        "max": 202.5
+      },
+      "voltage": {
+        "min": 205.9,
+        "mean": 227.59,
+        "max": 249.567
+      }
+    },
+    "csv_path": "D:\\power-sentinal-ai\\transformer_system\\simulation_data\\prepared_scenarios\\case_17_temp_rise_current_low_voltage.csv",
+    "validated": true
+  },
+  {
+    "case_id": "CASE_18",
+    "filename": "case_18_temp_rise_current_high_voltage.csv",
+    "name": "Temperature rise + current increase + high voltage",
+    "category": "Group D: Complex Scenarios",
+    "source_type": "prepared",
+    "data_origin": "modified_historical",
+    "data_label": "SIMULATED",
+    "description": "Coincident +11.5 \u00b0C thermal rise, +70 A load increase, and +17 V swell.",
+    "parameters_modified": [
+      "ambient",
+      "current",
+      "voltage"
+    ],
+    "modification_method": "Coincident +11.5 \u00b0C thermal rise, +70 A load increase, and +17 V swell.",
+    "expected_purpose": "Demonstrate three-feature high-voltage stress pattern.",
+    "observation_count": 192,
+    "valid_windows": 97,
+    "start_timestamp": "2019-10-24T15:45:00",
+    "end_timestamp": "2019-10-26T15:30:00",
+    "stats": {
+      "ambient": {
+        "min": 22.0,
+        "mean": 31.055,
+        "max": 38.5
+      },
+      "current": {
+        "min": 28.799,
+        "mean": 110.801,
+        "max": 202.5
+      },
+      "voltage": {
+        "min": 238.2,
+        "mean": 253.09,
+        "max": 267.5
+      }
+    },
+    "csv_path": "D:\\power-sentinal-ai\\transformer_system\\simulation_data\\prepared_scenarios\\case_18_temp_rise_current_high_voltage.csv",
+    "validated": true
+  },
+  {
+    "case_id": "CASE_19",
+    "filename": "case_19_repeated_thermal_electrical_fluctuations.csv",
+    "name": "Repeated thermal and electrical fluctuations",
+    "category": "Group D: Complex Scenarios",
+    "source_type": "prepared",
+    "data_origin": "modified_historical",
+    "data_label": "SIMULATED",
+    "description": "Multi-frequency thermal (+13.5 \u00b0C), current (+85 A), and voltage (\u00b127 V) oscillations.",
+    "parameters_modified": [
+      "ambient",
+      "current",
+      "voltage"
+    ],
+    "modification_method": "Multi-frequency thermal (+13.5 \u00b0C), current (+85 A), and voltage (\u00b127 V) oscillations.",
+    "expected_purpose": "Demonstrate repeated cycling, hysteresis stability, and event merging.",
+    "observation_count": 192,
+    "valid_windows": 97,
+    "start_timestamp": "2019-10-24T15:45:00",
+    "end_timestamp": "2019-10-26T15:30:00",
+    "stats": {
+      "ambient": {
+        "min": 23.0,
+        "mean": 27.85,
+        "max": 38.499
+      },
+      "current": {
+        "min": 30.0,
+        "mean": 92.016,
+        "max": 209.208
+      },
+      "voltage": {
+        "min": 212.009,
+        "mean": 243.986,
+        "max": 276.598
+      }
+    },
+    "csv_path": "D:\\power-sentinal-ai\\transformer_system\\simulation_data\\prepared_scenarios\\case_19_repeated_thermal_electrical_fluctuations.csv",
+    "validated": true
+  },
+  {
+    "case_id": "CASE_20",
+    "filename": "case_20_severe_combined_condition.csv",
+    "name": "Severe combined abnormal operating condition",
+    "category": "Group D: Complex Scenarios",
+    "source_type": "prepared",
+    "data_origin": "modified_historical",
+    "data_label": "SIMULATED",
+    "description": "Severe +18.0 \u00b0C overheating, +112 A critical current, and -38 V undervoltage.",
+    "parameters_modified": [
+      "ambient",
+      "current",
+      "voltage"
+    ],
+    "modification_method": "Severe +18.0 \u00b0C overheating, +112 A critical current, and -38 V undervoltage.",
+    "expected_purpose": "Demonstrate maximum-severity combined Layer 1 + Layer 2 + Layer 3 alert behavior.",
+    "observation_count": 192,
+    "valid_windows": 97,
+    "start_timestamp": "2019-10-24T15:45:00",
+    "end_timestamp": "2019-10-26T15:30:00",
+    "stats": {
+      "ambient": {
+        "min": 22.0,
+        "mean": 36.008,
+        "max": 45.315
+      },
+      "current": {
+        "min": 36.4,
+        "mean": 142.447,
+        "max": 244.5
+      },
+      "voltage": {
+        "min": 198.9,
+        "mean": 220.704,
+        "max": 249.3
+      }
+    },
+    "csv_path": "D:\\power-sentinal-ai\\transformer_system\\simulation_data\\prepared_scenarios\\case_20_severe_combined_condition.csv",
+    "validated": true
+  }
+]

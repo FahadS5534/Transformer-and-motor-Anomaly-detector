@@ -1,0 +1,47 @@
+{
+  "case_id": "GEN_20261203_110418_B9636D",
+  "filename": "gen_20261203_110418_b9636d_high_temperature.csv",
+  "name": "gg",
+  "category": "Generated Simulation (SIMULATED)",
+  "source_type": "generated",
+  "data_origin": "synthetic",
+  "data_label": "SIMULATED",
+  "description": "SIMULATED high_temperature profile (48h, start T=28.0\u00b0C, I=85.0A, V=240.0V).",
+  "parameters_modified": [
+    "high_temperature"
+  ],
+  "generation_params": {
+    "starting_ambient": 28.0,
+    "starting_current": 85.0,
+    "starting_voltage": 240.0,
+    "profile": "high_temperature",
+    "duration_hours": 48,
+    "ambient_delta": 12.0,
+    "current_delta": 60.0,
+    "voltage_delta": -25.0,
+    "seed": 42
+  },
+  "observation_count": 192,
+  "valid_windows": 97,
+  "start_timestamp": "2020-04-15T00:00:00",
+  "end_timestamp": "2020-04-16T23:45:00",
+  "stats": {
+    "ambient": {
+      "min": 24.613,
+      "mean": 36.182,
+      "max": 45.171
+    },
+    "current": {
+      "min": 65.035,
+      "mean": 85.073,
+      "max": 109.891
+    },
+    "voltage": {
+      "min": 235.486,
+      "mean": 239.941,
+      "max": 244.287
+    }
+  },
+  "csv_path": "D:\\power-sentinal-ai\\transformer_system\\simulation_data\\generated_scenarios\\gen_20261203_110418_b9636d_high_temperature.csv",
+  "validated": true
+}
