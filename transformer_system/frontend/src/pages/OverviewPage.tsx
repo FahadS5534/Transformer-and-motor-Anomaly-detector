@@ -3,13 +3,17 @@ import { useNavigate } from 'react-router-dom';
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { Play, RefreshCw } from 'lucide-react';
 import { api } from '../services/api';
+import { motorApi } from '../services/motorApi';
 import { useReplay } from '../context/ReplayContext';
+import { useMotor } from '../context/MotorContext';
 import { StatusBadge } from '../components/StatusBadge';
 
 export const OverviewPage: React.FC = () => {
   const navigate = useNavigate();
   const { replay, scenarios, startReplay } = useReplay();
+  const { source: motorSource, overview: motorOv, health: motorHealth, devices } = useMotor();
   const [overview, setOverview] = useState<Record<string, any> | null>(null);
+  const [unified, setUnified] = useState<Record<string, any> | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -17,8 +21,12 @@ export const OverviewPage: React.FC = () => {
     setLoading(true);
     setError(null);
     try {
-      const data = await api.getOverview();
+      const [data, uni] = await Promise.all([
+        api.getOverview(),
+        motorApi.getUnifiedOverview('motor-A', motorSource).catch(() => null),
+      ]);
       setOverview(data);
+      setUnified(uni);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to load overview');
     } finally {
@@ -28,7 +36,7 @@ export const OverviewPage: React.FC = () => {
 
   useEffect(() => {
     void loadOverview();
-  }, [replay.status, replay.processed_observations]);
+  }, [replay.status, replay.processed_observations, motorSource]);
 
   const metrics = overview?.metrics || {};
   const dist = metrics.alert_distribution || { RULE_BASED: 0, AI_BASED: 0, COMBINED: 0 };
@@ -63,6 +71,86 @@ export const OverviewPage: React.FC = () => {
           {error}
         </div>
       )}
+
+      {/* Unified Equipment Summary (Transformer + Motor) */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div className="eng-panel p-4 space-y-2.5">
+          <div className="flex items-center justify-between">
+            <h2 className="text-[14px] font-semibold text-white">Transformer Monitoring Module</h2>
+            <div className="flex items-center gap-1.5">
+              <StatusBadge label={replay.data_label || 'SIMULATED'} />
+              <StatusBadge label={replay.latest_layer3?.current_severity || 'NORMAL'} />
+            </div>
+          </div>
+          <div className="grid grid-cols-3 gap-2 text-[12px]">
+            <div className="eng-subpanel p-2.5">
+              <div className="text-[#98a2b3] text-[11px]">Replay State</div>
+              <div className="mono-num text-white font-medium mt-0.5">{replay.status.toUpperCase()}</div>
+            </div>
+            <div className="eng-subpanel p-2.5">
+              <div className="text-[#98a2b3] text-[11px]">AI Window</div>
+              <div className="mono-num text-teal-300 font-medium mt-0.5">
+                {replay.valid_observations}/{replay.required_observations}
+              </div>
+            </div>
+            <div className="eng-subpanel p-2.5">
+              <div className="text-[#98a2b3] text-[11px]">L3 Alerts</div>
+              <div className="mono-num text-red-300 font-medium mt-0.5">{metrics.total_combined_alerts ?? 0}</div>
+            </div>
+          </div>
+          <div className="flex justify-end">
+            <button
+              onClick={() => navigate('/monitoring')}
+              className="text-[12px] text-teal-300 hover:underline cursor-pointer"
+            >
+              Open Transformer Monitoring →
+            </button>
+          </div>
+        </div>
+
+        <div className="eng-panel p-4 space-y-2.5">
+          <div className="flex items-center justify-between">
+            <h2 className="text-[14px] font-semibold text-white">Motor Monitoring &amp; IoT Module</h2>
+            <div className="flex items-center gap-1.5">
+              <StatusBadge label={motorOv?.effective_status || (motorSource === 'LIVE' ? 'OFFLINE' : motorSource)} />
+              <StatusBadge label={motorOv?.motor_state || 'OFF'} />
+            </div>
+          </div>
+          <div className="grid grid-cols-3 gap-2 text-[12px]">
+            <div className="eng-subpanel p-2.5">
+              <div className="text-[#98a2b3] text-[11px]">Motor Health ({motorSource})</div>
+              <div className="mono-num text-white font-medium mt-0.5">
+                {motorHealth ? `${motorHealth.score.toFixed(1)} (${motorHealth.band})` : '--'}
+              </div>
+            </div>
+            <div className="eng-subpanel p-2.5">
+              <div className="text-[#98a2b3] text-[11px]">ESP32 Node</div>
+              <div className="mono-num text-white font-medium mt-0.5">
+                {devices[0]?.status || 'OFFLINE'}
+              </div>
+            </div>
+            <div className="eng-subpanel p-2.5">
+              <div className="text-[#98a2b3] text-[11px]">Active Motor Alerts</div>
+              <div className="mono-num text-amber-300 font-medium mt-0.5">
+                {motorOv?.active_alerts?.length ?? 0}
+              </div>
+            </div>
+          </div>
+          <div className="flex items-center justify-between text-[11px] text-[#98a2b3]">
+            <span>
+              {unified?.motor_simulation_health
+                ? `Latest Simulation Health: ${Number(unified.motor_simulation_health.score).toFixed(1)} (SYNTHETIC)`
+                : 'Sources isolated: LIVE, SIMULATION, REPLAY, RECORDED'}
+            </span>
+            <button
+              onClick={() => navigate('/motor')}
+              className="text-[12px] text-teal-300 hover:underline cursor-pointer"
+            >
+              Open Motor Dashboard →
+            </button>
+          </div>
+        </div>
+      </div>
 
       {/* KPI Strip */}
       <div className="grid grid-cols-2 lg:grid-cols-5 gap-3">

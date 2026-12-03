@@ -164,3 +164,22 @@ npm run build
 - [`docs/API_DOCUMENTATION.md`](docs/API_DOCUMENTATION.md) — REST & WebSocket contract reference
 - [`docs/TESTING_REPORT.md`](docs/TESTING_REPORT.md) — Executed verification & test results
 - [`docs/FINAL_PROJECT_REPORT.md`](docs/FINAL_PROJECT_REPORT.md) & [`docs/FINAL_PROJECT_REPORT.docx`](docs/FINAL_PROJECT_REPORT.docx) — Final technical report
+
+---
+
+## 7. Integrated Motor Monitoring & ESP32 IoT Module
+
+In addition to the preserved Transformer Monitoring subsystem, `transformer_system/` includes the integrated **Motor Monitoring & ESP32 IoT** subsystem mounted under `/api/v1/motor/*`, `/api/v1/unified/overview`, and `/ws/motor`:
+
+- **Motor Backend (`backend/app/motor/`):** Source-isolated (`LIVE`, `SIMULATION`, `DUMMY`, `RECORDED`, `REPLAY`) 5-sensor validation, 5-state machine (`OFF`, `STARTING`, `RUNNING`, `COOLING`, `SENSOR_ERROR` + watchdog), thermal physics & feature pipeline, DB-backed rolling baselines, stateful rules `R1`–`R7`, latched software protective trips, health score (`0–100`), deduplicated alerting, 6 documented simulation scenarios (`NORMAL`, `HIGH_TEMPERATURE`, `VERY_HIGH_TEMPERATURE`, `HIGH_LOAD`, `ABNORMAL_HEATING`, `COOLING_PROBLEM`), chronological replay, and CSV import/export.
+- **ESP32 Firmware (`iot/esp32_motor_monitor/`):** PlatformIO/Arduino C++ project for ESP32 DevKit V1 + DHT22 + DS18B20 + INA219 (**0–26 V DC only — never 230 V AC mains**) + SW-420, plus `esp32_simulator.py` for hardware-free testing.
+- **Unified Frontend (`frontend/src/modules/motor/`):** Motor Dashboard (`/motor`), Live Monitoring (`/motor/live`), Motor Health (`/motor/health`), Rules (`/motor/rules`), Alerts (`/motor/alerts`), Simulation Lab (`/motor/simulation`), Replay & CSV (`/motor/replay`), History & Baselines (`/motor/history`), and ESP32 Device Management (`/system/devices`), plus Unified Overview (`/`).
+- **Motor Documentation:**
+  - [`docs/MOTOR_INTEGRATION_AUDIT.md`](docs/MOTOR_INTEGRATION_AUDIT.md)
+  - [`docs/MOTOR_IOT_SETUP.md`](docs/MOTOR_IOT_SETUP.md)
+  - [`docs/MOTOR_HARDWARE_WIRING.md`](docs/MOTOR_HARDWARE_WIRING.md)
+  - [`docs/MOTOR_API_DOCUMENTATION.md`](docs/MOTOR_API_DOCUMENTATION.md)
+  - [`docs/MOTOR_RULES_REFERENCE.md`](docs/MOTOR_RULES_REFERENCE.md)
+  - [`docs/DATABASE_DOCUMENTATION.md`](docs/DATABASE_DOCUMENTATION.md)
+  - [`docs/TRANSFORMER_REGRESSION_VERIFICATION.md`](docs/TRANSFORMER_REGRESSION_VERIFICATION.md)
+  - [`docs/FINAL_IMPLEMENTATION_REPORT.md`](docs/FINAL_IMPLEMENTATION_REPORT.md)

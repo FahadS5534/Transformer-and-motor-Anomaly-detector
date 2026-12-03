@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 from contextlib import asynccontextmanager
 from typing import Any, Dict, Optional
 
@@ -12,6 +13,9 @@ from .api import routes_monitoring, routes_replay, routes_reports, routes_scenar
 from .config import REPORTS_DIR, load_system_config
 from .database import DatabaseManager
 from .model_service import get_frozen_model_service
+from .motor.database import ensure_motor_schema
+from .motor.routes import motor_router
+from .motor.ws import router as motor_ws_router, set_ws_event_loop
 from .replay_engine import ReplayManager
 from .reporting import export_prepared_scenarios_reports
 from .scenario_generator import ensure_prepared_scenarios, load_all_scenarios_catalog
@@ -21,6 +25,8 @@ def create_app(generate_reports_on_startup: bool = True) -> FastAPI:
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         db = DatabaseManager()
+        ensure_motor_schema()
+        set_ws_event_loop(asyncio.get_running_loop())
         cfg = load_system_config()
         model_svc = get_frozen_model_service()
         manifest = ensure_prepared_scenarios(force_regenerate=False)
@@ -48,10 +54,11 @@ def create_app(generate_reports_on_startup: bool = True) -> FastAPI:
             model_service=model_svc,
         )
         yield
+        set_ws_event_loop(None)
         await app.state.replay_manager.stop()
 
     app = FastAPI(
-        title="Transformer Monitoring & Predictive Maintenance API",
+        title="Transformer & Motor Monitoring API",
         version="1.0.0",
         lifespan=lifespan,
     )
@@ -68,6 +75,8 @@ def create_app(generate_reports_on_startup: bool = True) -> FastAPI:
     app.include_router(routes_scenarios.router)
     app.include_router(routes_replay.router)
     app.include_router(routes_reports.router)
+    app.include_router(motor_router, prefix="/api/v1")
+    app.include_router(motor_ws_router)
 
     return app
 

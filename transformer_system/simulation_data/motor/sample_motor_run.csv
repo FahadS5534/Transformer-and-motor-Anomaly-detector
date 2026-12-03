@@ -1,0 +1,7 @@
+timestamp,run_id,source,motor_id,t_amb,humidity,t_motor,current_mA,voltage_V,power_W,vibration_count,pwm_setting,motor_state,sensor_ok,reason_code,label
+2026-12-03T10:00:00.000Z,sample_motor_01,RECORDED,motor-A,30.1,53.2,34.5,1020.0,12.02,12.26,2,5,RUNNING,true,OK,sample_normal
+2026-12-03T10:00:02.000Z,sample_motor_01,RECORDED,motor-A,30.2,53.4,35.1,1035.0,12.01,12.43,3,5,RUNNING,true,OK,sample_normal
+2026-12-03T10:00:04.000Z,sample_motor_01,RECORDED,motor-A,30.1,53.1,35.8,1018.0,12.03,12.25,2,5,RUNNING,true,OK,sample_normal
+2026-12-03T10:00:06.000Z,sample_motor_01,RECORDED,motor-A,30.3,53.5,36.4,1042.0,12.00,12.50,4,5,RUNNING,true,OK,sample_normal
+2026-12-03T10:00:08.000Z,sample_motor_01,RECORDED,motor-A,30.2,53.3,37.0,1028.0,12.02,12.36,3,5,RUNNING,true,OK,sample_normal
+2026-12-03T10:00:10.000Z,sample_motor_01,RECORDED,motor-A,30.4,53.6,37.5,1015.0,12.01,12.19,2,5,RUNNING,true,OK,sample_normal
